@@ -474,34 +474,6 @@ $guide = [
                     <a class="guide-tip-more blog-card-btn" href="<?= e(url('/move-in-move-out-cleaning-miami/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
                 </div>
             </li>
-            <li class="guide-tip blog-card blog-card-horizontal accent-coral">
-                <a class="blog-card-media" href="<?= e(url('/contact/')) ?>" tabindex="-1" aria-hidden="true">
-                    <img src="<?= e(asset('images/hero-living.webp')) ?>" alt="Sunlit living room with a pale rug and tall windows prepared for a cleaning appointment" loading="lazy" width="1500" height="1125">
-                    <span class="blog-card-scrim" aria-hidden="true"></span>
-                    <span class="blog-card-cat">Prep checklist</span>
-                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</span>
-                </a>
-                <div class="blog-card-body">
-                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Prep checklist</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 04</span></div>
-                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/contact/')) ?>">How to prepare a property for a cleaning appointment</a>
-                    <span class="guide-tip-text blog-card-excerpt">Access, pets, building check-in, and helpful notes to send before arrival.</span>
-                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/contact/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
-                </div>
-            </li>
-            <li class="guide-tip blog-card blog-card-horizontal accent-emerald">
-                <a class="blog-card-media" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>" tabindex="-1" aria-hidden="true">
-                    <img src="<?= e(asset('images/miami-beach.webp')) ?>" alt="Miami beachfront towers with glass facades and coastal light" loading="lazy" width="1500" height="1125">
-                    <span class="blog-card-scrim" aria-hidden="true"></span>
-                    <span class="blog-card-cat">Surface care</span>
-                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span>
-                </a>
-                <div class="blog-card-body">
-                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Surface care</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 05</span></div>
-                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>">How to maintain carpets, upholstery, and floors</a>
-                    <span class="guide-tip-text blog-card-excerpt">Fabric cleaning, plus <a href="<?= e(url('/floor-cleaning-miami/')) ?>">stone, tile, and hardwood</a> when the floor is not carpet.</span>
-                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
-                </div>
-            </li>
         </ol>
     </div>
 </section>
