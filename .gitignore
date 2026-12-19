@@ -1,0 +1,12 @@
+/logs/*.csv
+/logs/*.log
+/storage/php-errors.log
+/storage/ratelimit/*
+!/storage/ratelimit/.gitkeep
+.DS_Store
+*.swp
+terminals/
+backup*/
+*-backup/
+*.bak
+Thumbs.db

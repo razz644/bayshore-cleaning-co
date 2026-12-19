@@ -1,0 +1,4 @@
+# Quote logs contain personal information. Do not serve this folder.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>

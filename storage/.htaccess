@@ -1,0 +1,4 @@
+# Rate-limit data and PHP error logs. Do not serve this folder.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
