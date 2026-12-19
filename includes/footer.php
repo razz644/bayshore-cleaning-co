@@ -11,12 +11,8 @@ $groups = [
 <footer class="site-footer">
     <div class="wrap footer-grid">
         <div class="footer-brand">
-            <a class="logo logo-on-dark" href="<?= e(url('/')) ?>">
-                <?= logo_mark() ?>
-                <span class="logo-text">
-                    <span class="logo-name"><?= e($logoName) ?></span>
-                    <?php if ($logoLine !== ''): ?><span class="logo-co"><?= e($logoLine) ?></span><?php endif; ?>
-                </span>
+            <a class="logo logo-on-dark footer-logo" href="<?= e(url('/')) ?>" aria-label="<?= e(brand()) ?> home">
+                <img src="<?= e(asset('img/logo-light.webp')) ?>" alt="Bayshore Cleaning Co." width="800" height="563" loading="lazy" decoding="async">
             </a>
             <p>Cleaning services in Miami for homes and workplaces. Scopes are written down. Prices on this site are <?= !empty(config('prices_are_sample')) ? 'sample ranges' : 'starting ranges' ?> until a visit is confirmed.</p>
             <ul class="footer-contact">

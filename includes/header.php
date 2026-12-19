@@ -79,8 +79,10 @@ $allServices = services();
     <meta name="twitter:title" content="<?= e($title) ?>">
     <meta name="twitter:description" content="<?= e($meta) ?>">
     <meta name="twitter:image" content="<?= e($ogImage) ?>">
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="icon" href="<?= e(asset('img/favicon.png')) ?>" type="image/png" sizes="64x64">
+    <link rel="icon" href="<?= e(asset('img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
+    <link rel="icon" href="<?= e(asset('img/favicon.ico')) ?>" sizes="48x48 32x32 16x16">
+    <link rel="apple-touch-icon" href="<?= e(asset('img/apple-touch-icon.png')) ?>" sizes="180x180">
     <link rel="preload" href="<?= e(asset('fonts/fraunces-latin-wght-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= e(asset('fonts/plus-jakarta-sans-latin-400-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
@@ -94,18 +96,7 @@ $allServices = services();
     <div class="pill-nav-shell">
         <div class="pill-nav">
             <a class="pill-brand" href="<?= e(url('/')) ?>" aria-label="<?= e(brand()) ?> home">
-                <span class="pill-emblem" aria-hidden="true">
-                    <svg viewBox="0 0 40 40" focusable="false">
-                        <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(11,74,72,.28)" stroke-width="1.2"/>
-                        <path d="M9 24.5c3.2-4.4 6.4-4.4 9.6 0s6.4 4.4 9.6 0" fill="none" stroke="#E4BD6B" stroke-width="1.9" stroke-linecap="round"/>
-                        <path d="M12.5 16.5h15" stroke="#0B4A48" stroke-width="1.6" stroke-linecap="round"/>
-                        <circle cx="20" cy="11.8" r="1.7" fill="#E4BD6B"/>
-                    </svg>
-                </span>
-                <span class="pill-brand-text">
-                    <span class="pill-brand-name"><?= e($logoName) ?><?php if ($logoLine !== ''): ?> <?= e($logoLine) ?><?php endif; ?></span>
-                    <span class="pill-brand-sub">MIAMI-DADE CLEANING SPECIALISTS</span>
-                </span>
+                <img class="pill-brand-logo" src="<?= e(asset('img/logo-header.webp')) ?>" alt="Bayshore Cleaning Co." width="480" height="266" decoding="async" fetchpriority="high">
             </a>
 
             <nav class="pill-links" aria-label="Primary">
@@ -258,6 +249,9 @@ $allServices = services();
 
     <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
         <div class="mobile-drawer-inner">
+            <a class="mobile-drawer-brand" href="<?= e(url('/')) ?>" aria-label="<?= e(brand()) ?> home">
+                <img src="<?= e(asset('img/logo-light-header.webp')) ?>" alt="Bayshore Cleaning Co." width="480" height="266" decoding="async">
+            </a>
             <nav class="mobile-nav" aria-label="Mobile navigation">
                 <a class="mobile-top-link" href="<?= e(url('/')) ?>">Home</a>
                 <details class="mobile-acc" open>

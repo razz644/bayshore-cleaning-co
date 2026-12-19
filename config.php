@@ -106,7 +106,7 @@ return [
         'google_business' => '',
     ],
 
-    'asset_version' => '20261219d',
+    'asset_version' => '20261219e',
     'content_updated' => '2026-12-18',
 
     // Optional hero photo. Leave empty to use the typographic hero (fast, and honest until you have a real job photo).
