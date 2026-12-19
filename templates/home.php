@@ -111,12 +111,22 @@ $guide = [
 </section>
 
 <section class="trust-bar" aria-label="What to expect">
-    <ul class="wrap trust-list">
-        <li><span class="trust-dot"></span>Residential &amp; Commercial Services</li>
-        <li><span class="trust-dot"></span>Clear Written Scope Before You Book</li>
-        <li><span class="trust-dot"></span>Live Sample Estimate Upfront</li>
-        <li><span class="trust-dot"></span>Brickell, Coral Gables, Miami Beach &amp; Beyond</li>
+    <div class="trust-marquee">
+        <div class="trust-track">
+    <ul class="trust-list">
+            <li><span class="trust-dot"></span>Residential &amp; Commercial Services</li>
+            <li><span class="trust-dot"></span>Clear Written Scope Before You Book</li>
+            <li><span class="trust-dot"></span>Live Sample Estimate Upfront</li>
+            <li><span class="trust-dot"></span>Brickell, Coral Gables, Miami Beach &amp; Beyond</li>
     </ul>
+    <ul class="trust-list" aria-hidden="true">
+            <li><span class="trust-dot"></span>Residential &amp; Commercial Services</li>
+            <li><span class="trust-dot"></span>Clear Written Scope Before You Book</li>
+            <li><span class="trust-dot"></span>Live Sample Estimate Upfront</li>
+            <li><span class="trust-dot"></span>Brickell, Coral Gables, Miami Beach &amp; Beyond</li>
+    </ul>
+        </div>
+    </div>
 </section>
 
 <section class="band band-ivory" id="services">
@@ -168,7 +178,7 @@ $guide = [
                 <div class="surface-body">
                     <strong>Window Cleaning in Miami</strong>
                     <p>Interior panes, tracks, sliding doors, and reachable exterior glass for homes and storefronts.</p>
-                    <span class="card-cta">Explore window cleaning →</span>
+                    <span class="card-cta">Explore window cleaning <span class="cta-arrow" aria-hidden="true">→</span></span>
                 </div>
             </a>
             <a class="surface-card accent-coral" href="<?= e(url('/floor-cleaning-miami/')) ?>">
@@ -179,7 +189,7 @@ $guide = [
                 <div class="surface-body">
                     <strong>Floor Cleaning in Miami</strong>
                     <p>Tile, grout, marble, terrazzo, and hardwood care — scoped separately from carpet and upholstery.</p>
-                    <span class="card-cta">Explore floor cleaning →</span>
+                    <span class="card-cta">Explore floor cleaning <span class="cta-arrow" aria-hidden="true">→</span></span>
                 </div>
             </a>
         </div>
@@ -203,12 +213,24 @@ $guide = [
                     <div class="guide-body">
                         <strong><?= e($item['title']) ?></strong>
                         <p><?= e($item['text']) ?></p>
-                        <span class="card-cta">Explore service →</span>
+                        <span class="card-cta">Explore service <span class="cta-arrow" aria-hidden="true">→</span></span>
                     </div>
                 </a>
             <?php endforeach; ?>
         </div>
-        <p class="guide-note">You can also explore <a href="<?= e(url('/window-cleaning-miami/')) ?>">window cleaning</a> and <a href="<?= e(url('/floor-cleaning-miami/')) ?>">floor cleaning</a> for surface-specific jobs, or <a href="<?= e(url('/office-cleaning-miami/')) ?>">office cleaning</a> when the space is a dedicated suite rather than a whole commercial property.</p>
+        <div class="services-callout">
+            <span class="services-callout-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+            </span>
+            <div class="services-callout-copy">
+                <p class="services-callout-kicker">Specialty &amp; suite cleaning</p>
+                <p class="guide-note">You can also explore <a href="<?= e(url('/window-cleaning-miami/')) ?>">window cleaning</a> and <a href="<?= e(url('/floor-cleaning-miami/')) ?>">floor cleaning</a> for surface-specific jobs, or <a href="<?= e(url('/office-cleaning-miami/')) ?>">office cleaning</a> when the space is a dedicated suite rather than a whole commercial property.</p>
+            </div>
+            <button type="button" class="services-callout-btn" data-open-services-menu aria-controls="services-mega-menu" aria-haspopup="true">
+                <span>Explore All 15 Services</span>
+                <span class="services-callout-chev" aria-hidden="true">▾</span>
+            </button>
+        </div>
     </div>
 </section>
 
@@ -358,6 +380,15 @@ $guide = [
             <h2>What Our Miami Customers Expect</h2>
             <p>Real feedback matters only when it is verifiable. Here is our commitment to honest reviews and clear service standards.</p>
         </div>
+        <div class="pillar-grid">
+            <?php $accents = ['teal', 'aqua', 'gold', 'coral']; $pillarIcons = ['shield', 'check', 'spark']; $pi = 0; foreach (config('policies') as $policy): $acc = $accents[$pi % 4]; $pic = $pillarIcons[$pi % 3]; $pi++; ?>
+                <article class="pillar accent-<?= e($acc) ?>">
+                    <div class="pillar-top"><span class="pillar-icon" aria-hidden="true"><?= icon($pic, 'pillar-icon-svg') ?></span><span class="pillar-num">0<?= (int) $pi ?></span></div>
+                    <h3><?= e($policy['title']) ?></h3>
+                    <p><?= e($policy['text']) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
         <?php if (!empty(config('reviews'))): ?>
             <div class="review-list">
                 <?php foreach (config('reviews') as $review): ?>
@@ -390,15 +421,6 @@ $guide = [
                 </div>
             </div>
         <?php endif; ?>
-        <div class="pillar-grid">
-            <?php $accents = ['teal', 'aqua', 'gold', 'coral']; $pillarIcons = ['shield', 'check', 'spark']; $pi = 0; foreach (config('policies') as $policy): $acc = $accents[$pi % 4]; $pic = $pillarIcons[$pi % 3]; $pi++; ?>
-                <article class="pillar accent-<?= e($acc) ?>">
-                    <div class="pillar-top"><span class="pillar-icon" aria-hidden="true"><?= icon($pic, 'pillar-icon-svg') ?></span><span class="pillar-num">0<?= (int) $pi ?></span></div>
-                    <h3><?= e($policy['title']) ?></h3>
-                    <p><?= e($policy['text']) ?></p>
-                </article>
-            <?php endforeach; ?>
-        </div>
     </div>
 </section>
 
@@ -409,36 +431,76 @@ $guide = [
             <h2>Cleaning Tips &amp; Service Guides</h2>
             <p>Choosing the right cleaning appointment is easier when you know what each service covers in practice.</p>
         </div>
-        <ol class="tip-list guide-tips">
-            <li class="guide-tip accent-teal">
-                <div class="guide-tip-top"><span class="guide-tip-cat">Scheduling</span><span class="guide-tip-num">01</span></div>
-                <a class="guide-tip-title" href="<?= e(url('/maid-service-miami/')) ?>">How often different areas of a home may need cleaning</a>
-                <span class="guide-tip-text">Weekly and bi-weekly maid plans, and what a rhythm visit covers.</span>
-                <a class="guide-tip-more" href="<?= e(url('/maid-service-miami/')) ?>">Read guide <span aria-hidden="true">→</span></a>
+        <ol class="tip-list guide-tips blog-grid">
+            <li class="guide-tip blog-card blog-card-vertical accent-teal">
+                <a class="blog-card-media" href="<?= e(url('/maid-service-miami/')) ?>" tabindex="-1" aria-hidden="true">
+                    <img src="<?= e(asset('images/residential-house.webp')) ?>" alt="Modern Miami home interior ready for a scheduled recurring clean" loading="lazy" width="1500" height="1125">
+                    <span class="blog-card-scrim" aria-hidden="true"></span>
+                    <span class="blog-card-cat">Scheduling</span>
+                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 min read</span>
+                </a>
+                <div class="blog-card-body">
+                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Scheduling</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 01</span></div>
+                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/maid-service-miami/')) ?>">How often different areas of a home may need cleaning</a>
+                    <span class="guide-tip-text blog-card-excerpt">Weekly and bi-weekly maid plans, and what a rhythm visit covers.</span>
+                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/maid-service-miami/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
+                </div>
             </li>
-            <li class="guide-tip accent-aqua">
-                <div class="guide-tip-top"><span class="guide-tip-cat">Deep clean</span><span class="guide-tip-num">02</span></div>
-                <a class="guide-tip-title" href="<?= e(url('/deep-cleaning-miami/')) ?>">The difference between regular cleaning and deep cleaning</a>
-                <span class="guide-tip-text">Why a maintenance visit and a top-to-bottom reset are different appointments.</span>
-                <a class="guide-tip-more" href="<?= e(url('/deep-cleaning-miami/')) ?>">Read guide <span aria-hidden="true">→</span></a>
+            <li class="guide-tip blog-card blog-card-vertical accent-aqua">
+                <a class="blog-card-media" href="<?= e(url('/deep-cleaning-miami/')) ?>" tabindex="-1" aria-hidden="true">
+                    <img src="<?= e(asset('images/interior-open.webp')) ?>" alt="Bright open kitchen and living area after a detailed deep clean" loading="lazy" width="1500" height="1125">
+                    <span class="blog-card-scrim" aria-hidden="true"></span>
+                    <span class="blog-card-cat">Deep clean</span>
+                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span>
+                </a>
+                <div class="blog-card-body">
+                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Deep clean</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 02</span></div>
+                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/deep-cleaning-miami/')) ?>">The difference between regular cleaning and deep cleaning</a>
+                    <span class="guide-tip-text blog-card-excerpt">Why a maintenance visit and a top-to-bottom reset are different appointments.</span>
+                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/deep-cleaning-miami/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
+                </div>
             </li>
-            <li class="guide-tip accent-gold">
-                <div class="guide-tip-top"><span class="guide-tip-cat">Moving</span><span class="guide-tip-num">03</span></div>
-                <a class="guide-tip-title" href="<?= e(url('/move-in-move-out-cleaning-miami/')) ?>">What to consider before booking move-in or move-out cleaning</a>
-                <span class="guide-tip-text">Empty-home handoffs, checklists, and what a deposit walkthrough actually needs.</span>
-                <a class="guide-tip-more" href="<?= e(url('/move-in-move-out-cleaning-miami/')) ?>">Read guide <span aria-hidden="true">→</span></a>
+            <li class="guide-tip blog-card blog-card-vertical accent-gold">
+                <a class="blog-card-media" href="<?= e(url('/move-in-move-out-cleaning-miami/')) ?>" tabindex="-1" aria-hidden="true">
+                    <img src="<?= e(asset('images/interior-bath.webp')) ?>" alt="Spotless bathroom in an empty home prepared for a move-out walkthrough" loading="lazy" width="1500" height="1125">
+                    <span class="blog-card-scrim" aria-hidden="true"></span>
+                    <span class="blog-card-cat">Moving</span>
+                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 min read</span>
+                </a>
+                <div class="blog-card-body">
+                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Moving</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 03</span></div>
+                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/move-in-move-out-cleaning-miami/')) ?>">What to consider before booking move-in or move-out cleaning</a>
+                    <span class="guide-tip-text blog-card-excerpt">Empty-home handoffs, checklists, and what a deposit walkthrough actually needs.</span>
+                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/move-in-move-out-cleaning-miami/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
+                </div>
             </li>
-            <li class="guide-tip accent-coral">
-                <div class="guide-tip-top"><span class="guide-tip-cat">Prep checklist</span><span class="guide-tip-num">04</span></div>
-                <a class="guide-tip-title" href="<?= e(url('/contact/')) ?>">How to prepare a property for a cleaning appointment</a>
-                <span class="guide-tip-text">Access, pets, building check-in, and helpful notes to send before arrival.</span>
-                <a class="guide-tip-more" href="<?= e(url('/contact/')) ?>">Read guide <span aria-hidden="true">→</span></a>
+            <li class="guide-tip blog-card blog-card-horizontal accent-coral">
+                <a class="blog-card-media" href="<?= e(url('/contact/')) ?>" tabindex="-1" aria-hidden="true">
+                    <img src="<?= e(asset('images/hero-living.webp')) ?>" alt="Sunlit living room with a pale rug and tall windows prepared for a cleaning appointment" loading="lazy" width="1500" height="1125">
+                    <span class="blog-card-scrim" aria-hidden="true"></span>
+                    <span class="blog-card-cat">Prep checklist</span>
+                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</span>
+                </a>
+                <div class="blog-card-body">
+                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Prep checklist</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 04</span></div>
+                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/contact/')) ?>">How to prepare a property for a cleaning appointment</a>
+                    <span class="guide-tip-text blog-card-excerpt">Access, pets, building check-in, and helpful notes to send before arrival.</span>
+                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/contact/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
+                </div>
             </li>
-            <li class="guide-tip accent-emerald">
-                <div class="guide-tip-top"><span class="guide-tip-cat">Surface care</span><span class="guide-tip-num">05</span></div>
-                <a class="guide-tip-title" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>">How to maintain carpets, upholstery, and floors</a>
-                <span class="guide-tip-text">Fabric cleaning, plus <a href="<?= e(url('/floor-cleaning-miami/')) ?>">stone, tile, and hardwood</a> when the floor is not carpet.</span>
-                <a class="guide-tip-more" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>">Read guide <span aria-hidden="true">→</span></a>
+            <li class="guide-tip blog-card blog-card-horizontal accent-emerald">
+                <a class="blog-card-media" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>" tabindex="-1" aria-hidden="true">
+                    <img src="<?= e(asset('images/miami-beach.webp')) ?>" alt="Miami beachfront towers with glass facades and coastal light" loading="lazy" width="1500" height="1125">
+                    <span class="blog-card-scrim" aria-hidden="true"></span>
+                    <span class="blog-card-cat">Surface care</span>
+                    <span class="blog-card-read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span>
+                </a>
+                <div class="blog-card-body">
+                    <div class="blog-card-meta"><span class="blog-card-meta-cat">Surface care</span><span class="blog-card-meta-dot" aria-hidden="true"></span><span>Guide 05</span></div>
+                    <a class="guide-tip-title blog-card-title" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>">How to maintain carpets, upholstery, and floors</a>
+                    <span class="guide-tip-text blog-card-excerpt">Fabric cleaning, plus <a href="<?= e(url('/floor-cleaning-miami/')) ?>">stone, tile, and hardwood</a> when the floor is not carpet.</span>
+                    <a class="guide-tip-more blog-card-btn" href="<?= e(url('/carpet-upholstery-cleaning-miami/')) ?>">Read Guide <span class="cta-arrow" aria-hidden="true">→</span></a>
+                </div>
             </li>
         </ol>
     </div>

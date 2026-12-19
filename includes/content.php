@@ -171,7 +171,7 @@ function render_related(array $page): void
         echo '<span class="card-pill pill-' . e($acc) . '">' . e(ucfirst($group)) . '</span></div>';
         echo '<div class="guide-body"><strong>' . e((string) $link['name']) . '</strong>';
         echo '<p>' . e((string) ($link['blurb'] ?? '')) . '</p>';
-        echo '<span class="card-cta">' . e((string) ($link['link_label'] ?? $link['name'])) . ' →</span></div>';
+        echo '<span class="card-cta">' . e((string) ($link['link_label'] ?? $link['name'])) . ' <span class="cta-arrow" aria-hidden="true">→</span></span></div>';
         echo '</a>';
     }
     echo '</div></section>';
@@ -278,7 +278,7 @@ function render_service_cards(array $slugs): void
         echo '<span class="card-pill pill-' . e($acc) . '">' . e(ucfirst($group)) . '</span></div>';
         echo '<div class="guide-body"><strong>' . e((string) $service['name']) . '</strong>';
         echo '<p>' . e((string) ($service['blurb'] ?? '')) . '</p>';
-        echo '<span class="card-cta">' . e((string) ($service['link_label'] ?? $service['name'])) . ' →</span></div>';
+        echo '<span class="card-cta">' . e((string) ($service['link_label'] ?? $service['name'])) . ' <span class="cta-arrow" aria-hidden="true">→</span></span></div>';
         echo '</a>';
     }
     echo '</div>';
