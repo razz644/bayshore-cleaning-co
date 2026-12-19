@@ -2573,20 +2573,14 @@ h1, h2, h3, h4 {
 .blog-card-body .blog-card-btn { margin-top: auto; }
 .blog-card-vertical .blog-card-btn { margin-top: 8px; }
 
-@media (min-width: 1025px) {
-  .tip-list li.blog-card-horizontal {
-    grid-column: span 3;
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    align-items: stretch;
-  }
-  .tip-list li.blog-card-horizontal .blog-card-media { aspect-ratio: auto; height: 100%; min-height: 280px; }
-  .tip-list li.blog-card-horizontal .blog-card-body { padding: 30px 30px 28px; justify-content: center; }
-  .tip-list li.blog-card-horizontal .blog-card-title { font-size: 1.45rem; }
-  .tip-list li.blog-card-horizontal .blog-card-btn { margin-top: 10px; }
-}
+/* Guides: 3 uniform vertical cards, one symmetrical row (20261219f) */
+.tip-list.guide-tips.blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tip-list.guide-tips.blog-grid .guide-tip.blog-card { grid-column: auto; }
 @media (max-width: 1024px) {
-  .blog-card-horizontal .blog-card-btn { margin-top: 8px; }
+  .tip-list.guide-tips.blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 860px) {
+  .tip-list.guide-tips.blog-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
 /* ==========================================================================
