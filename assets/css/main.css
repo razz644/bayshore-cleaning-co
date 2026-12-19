@@ -2588,3 +2588,45 @@ h1, h2, h3, h4 {
 @media (max-width: 1024px) {
   .blog-card-horizontal .blog-card-btn { margin-top: 8px; }
 }
+
+/* ==========================================================================
+   BRAND LOGO INTEGRATION (20261219e)
+   ========================================================================== */
+.pill-brand { padding: 2px 4px 2px 6px; }
+.pill-brand-logo {
+  display: block;
+  height: 50px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.pill-brand:hover .pill-brand-logo { opacity: 0.92; }
+.mobile-drawer-brand {
+  display: inline-flex;
+  margin: 0 0 16px 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.28);
+  width: calc(100% - 4px);
+}
+.mobile-drawer-brand img {
+  display: block;
+  height: 72px;
+  width: auto;
+  max-width: 100%;
+}
+.footer-logo { display: inline-block; line-height: 0; }
+.footer-logo img {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+}
+.footer-logo:hover img { opacity: 0.94; }
+@media (max-width: 1024px) {
+  .pill-brand-logo { height: 44px; }
+}
+@media (max-width: 480px) {
+  .pill-brand { padding-left: 2px; }
+  .pill-brand-logo { height: 40px; }
+  .footer-logo img { width: 190px; }
+}
