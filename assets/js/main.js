@@ -101,6 +101,57 @@
     }
   });
 
+  /* "Explore All 15 Services" callout -> open header Services mega-menu (desktop) or mobile drawer */
+  var serviceOpeners = document.querySelectorAll("[data-open-services-menu]");
+  var desktopNav = window.matchMedia("(min-width: 1025px)");
+
+  function setDrawer(open) {
+    if (!navToggle || !drawer) return;
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    drawer.hidden = !open;
+    drawer.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+  }
+
+  serviceOpeners.forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (desktopNav.matches && megaTrigger && megaPanel) {
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        cancelClose();
+        setMega(true);
+        megaTrigger.classList.remove("is-attention");
+        void megaTrigger.offsetWidth;
+        megaTrigger.classList.add("is-attention");
+        try {
+          megaTrigger.focus({ preventScroll: true });
+        } catch (err) {
+          megaTrigger.focus();
+        }
+        return;
+      }
+      setMega(false);
+      setDrawer(true);
+      if (drawer) {
+        var accs = drawer.querySelectorAll("details.mobile-acc");
+        accs.forEach(function (d) { d.open = true; });
+        var first = drawer.querySelector("details.mobile-acc summary");
+        if (first) {
+          try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); }
+        }
+      }
+    });
+  });
+
+  if (megaTrigger) {
+    megaTrigger.addEventListener("animationend", function () {
+      megaTrigger.classList.remove("is-attention");
+    });
+  }
+
   /* Comparison Tabs (Mobile) */
   document.querySelectorAll("[data-compare]").forEach(function (wrap) {
     wrap.querySelectorAll("[data-col]").forEach(function (btn) {
