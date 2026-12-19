@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+Disallow: /submit-quote.php
+Disallow: /config.php
+Disallow: /includes/
+Disallow: /data/
+Disallow: /logs/
+Disallow: /storage/
+
+Sitemap: https://bayshorecleaningco.com/sitemap.xml
